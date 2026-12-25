@@ -30,37 +30,59 @@
     .badge { font-size: 0.72rem; background: rgba(16,185,129,0.15); color: var(--accent); padding: 4px 10px; border-radius: 99px; font-weight: 600; }
 
     /* Container */
-    .container { max-width: 960px; margin: 0 auto; padding: 20px; }
+    .container { max-width: 980px; margin: 0 auto; padding: 20px; }
     .product-grid { display: grid; grid-template-columns: 1fr; gap: 24px; margin-top: 10px; }
-    @media (min-width: 768px) { .product-grid { grid-template-columns: 1fr 1fr; align-items: start; } }
+    @media (min-width: 768px) { .product-grid { grid-template-columns: 1.05fr 0.95fr; align-items: start; } }
 
-    /* Product Image Box */
+    /* Image Gallery */
+    .gallery-wrap { display: flex; flex-direction: column; gap: 12px; }
     .img-box {
-      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      position: relative; background: var(--card); border: 1px solid var(--border); border-radius: 16px;
       overflow: hidden; aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center;
-      flex-direction: column; padding: 20px; text-align: center;
     }
-    .img-box img { width: 100%; height: 100%; object-fit: cover; border-radius: 12px; display: none; }
-    .img-placeholder { color: var(--muted); font-size: 0.9rem; }
-    .img-placeholder svg { width: 64px; height: 64px; stroke: var(--accent); margin-bottom: 12px; }
+    .img-box img { width: 100%; height: 100%; object-fit: cover; display: block; transition: opacity 0.2s ease; }
+    .nav-btn {
+      position: absolute; top: 50%; transform: translateY(-50%);
+      background: rgba(15, 17, 21, 0.72); color: #fff; border: 1px solid rgba(255,255,255,0.18);
+      width: 38px; height: 38px; border-radius: 50%; font-size: 1.4rem; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .nav-btn:hover { background: rgba(16,185,129,0.85); color: #052e16; }
+    .nav-prev { left: 10px; }
+    .nav-next { right: 10px; }
+    .img-counter {
+      position: absolute; bottom: 10px; right: 12px;
+      background: rgba(15,17,21,0.75); color: #fff; font-size: 0.75rem;
+      padding: 3px 10px; border-radius: 99px;
+    }
+
+    .thumbs {
+      display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px;
+      scrollbar-width: thin; scrollbar-color: #262b36 transparent;
+    }
+    .thumbs img {
+      width: 64px; height: 64px; object-fit: cover; border-radius: 10px; flex-shrink: 0;
+      cursor: pointer; border: 2px solid transparent; opacity: 0.65; transition: 0.15s;
+    }
+    .thumbs img.active, .thumbs img:hover { border-color: var(--accent); opacity: 1; }
 
     /* Details Card */
     .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 22px; }
-    h1 { font-size: 1.5rem; margin-bottom: 8px; }
-    .price-row { display: flex; align-items: baseline; gap: 10px; margin: 12px 0; }
+    h1 { font-size: 1.45rem; margin-bottom: 6px; }
+    .price-row { display: flex; align-items: baseline; gap: 10px; margin: 10px 0 12px; }
     .price { font-size: 1.9rem; font-weight: 800; color: var(--accent); }
     .mrp { font-size: 1rem; color: var(--muted); text-decoration: line-through; }
     .discount { font-size: 0.8rem; background: #1f2937; color: #34d399; padding: 3px 8px; border-radius: 6px; font-weight: 600; }
-    .desc { color: var(--muted); font-size: 0.92rem; margin-bottom: 16px; }
+    .desc { color: var(--muted); font-size: 0.92rem; margin-bottom: 14px; }
 
-    .features { list-style: none; margin-bottom: 20px; }
-    .features li { font-size: 0.9rem; margin-bottom: 8px; display: flex; align-items: center; gap: 8px; color: #d1d5db; }
+    .features { list-style: none; margin-bottom: 18px; }
+    .features li { font-size: 0.9rem; margin-bottom: 7px; display: flex; align-items: center; gap: 8px; color: #d1d5db; }
     .features li::before { content: "✓"; color: var(--accent); font-weight: bold; }
 
     /* Form */
-    .form-group { margin-bottom: 12px; }
+    .form-group { margin-bottom: 11px; }
     label { display: block; font-size: 0.82rem; color: var(--muted); margin-bottom: 4px; }
-    input, textarea, select {
+    input, textarea {
       width: 100%; background: #0f1115; border: 1px solid var(--border); border-radius: 10px;
       padding: 11px 12px; color: #fff; font-size: 0.92rem; outline: none;
     }
@@ -76,7 +98,7 @@
 
     /* Footer */
     footer {
-      max-width: 960px; margin: 40px auto 0; padding: 20px;
+      max-width: 980px; margin: 40px auto 0; padding: 20px;
       border-top: 1px solid var(--border); text-align: center; color: var(--muted); font-size: 0.85rem;
     }
     .policy-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-bottom: 12px; }
@@ -118,17 +140,15 @@
 
   <main class="container">
     <div class="product-grid">
-      <!-- Product Image -->
-      <div class="img-box">
-        <!-- Apni product photo ka link src="" mein daalo aur style="display:block" kar do -->
-        <img src="" alt="Dabster 420ml Portable Juicer Blender" id="prodImg" />
-        <div class="img-placeholder" id="imgPlaceholder">
-          <svg fill="none" viewBox="0 0 24 24" stroke-width="1.5">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 3.104v5.714a2.25 2.25 0 0 1-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 0 1 4.5 0m0 0v5.714c0 .597.237 1.17.659 1.591L19.8 15.3M14.25 3.104c.251.023.501.05.75.082M19.8 15.3l-1.57.393A9.065 9.065 0 0 1 12 15a9.065 9.065 0 0 0-6.23-.693L5 14.5m14.8.8 1.402 1.402c1.232 1.232.65 3.318-1.067 3.611A48.309 48.309 0 0 1 12 21c-2.773 0-5.491-.235-8.135-.687-1.718-.293-2.3-2.379-1.067-3.61L5 14.5" />
-          </svg>
-          <div><strong>Dabster 420ml Portable Juicer Blender</strong></div>
-          <div style="font-size:0.78rem; margin-top:4px;">USB Rechargeable • 6 Stainless Steel Blades</div>
+      <!-- Product Image Gallery (10 Photos) -->
+      <div class="gallery-wrap">
+        <div class="img-box">
+          <img id="mainImg" src="1000236373.jpg" alt="Dabster 420ml Portable Juicer Blender" />
+          <button type="button" class="nav-btn nav-prev" onclick="changeImg(-1)">&#8249;</button>
+          <button type="button" class="nav-btn nav-next" onclick="changeImg(1)">&#8250;</button>
+          <div class="img-counter" id="imgCounter">1 / 10</div>
         </div>
+        <div class="thumbs" id="thumbRow"></div>
       </div>
 
       <!-- Product Details & Order Form -->
@@ -140,14 +160,14 @@
           <span class="discount">58% OFF</span>
         </div>
         <p class="desc">
-          Fresh smoothies, protein shakes, and juices anywhere—at the gym, office, or while travelling. Compact, lightweight, and easy to clean.
+          Fresh smoothies, protein shakes, and juices anywhere—at the gym, office, or while travelling. Compact (23 cm × 7 cm), lightweight, and easy to clean.
         </p>
 
         <ul class="features">
-          <li>420ml food-grade BPA-free bottle</li>
-          <li>USB rechargeable battery (10–12 blends/charge)</li>
-          <li>6-blade 304 stainless steel cutter</li>
-          <li>Safety magnetic lock & leak-proof cap</li>
+          <li>420ml food-grade bottle with carry loop</li>
+          <li>6 stainless steel blades for smooth blending</li>
+          <li>USB rechargeable (includes 1 USB cable in the box)</li>
+          <li>Double-click start with easy rinse cleaning</li>
           <li>All-India delivery in 4–7 working days</li>
         </ul>
 
@@ -170,7 +190,7 @@
           </div>
 
           <button type="submit" class="btn">Pay ₹549 Securely</button>
-          <div class="trust-note">100% Prepaid • Instant Order Confirmation • Support: zopraa06@gmail.com</div>
+          <div class="trust-note">Prepaid Order • Instant Confirmation • Support: zopraa06@gmail.com</div>
         </form>
       </div>
     </div>
@@ -195,7 +215,6 @@
       <h2>Complete Payment — ₹549</h2>
       <p id="orderSummaryText"></p>
 
-      <!-- Jab Razorpay Payment Link mil jaye, neeche JS mein RAZORPAY_PAYMENT_LINK paste kar dena -->
       <div class="upi-box">
         <div style="font-size:0.82rem; color:#9ca3af;">Pay via UPI ID (Zopraa)</div>
         <div class="upi-id">zopraa@axl</div>
@@ -220,7 +239,48 @@
   </div>
 
   <script>
-    // Jab Razorpay KYC approve ho jaye, apna Payment Link yahan paste kar dena:
+    // 10 Product Images
+    const images = [
+      "1000236373.jpg",
+      "1000236374.jpg",
+      "1000236375.jpg",
+      "1000236367.jpg",
+      "1000236376.jpg",
+      "1000236371.jpg",
+      "1000236372.jpg",
+      "1000236370.jpg",
+      "1000236369.jpg",
+      "1000236368.jpg"
+    ];
+    let currentIdx = 0;
+
+    const mainImg = document.getElementById("mainImg");
+    const imgCounter = document.getElementById("imgCounter");
+    const thumbRow = document.getElementById("thumbRow");
+
+    images.forEach((src, i) => {
+      const t = document.createElement("img");
+      t.src = src;
+      t.alt = `View ${i + 1}`;
+      if (i === 0) t.classList.add("active");
+      t.onclick = () => showImg(i);
+      thumbRow.appendChild(t);
+    });
+
+    function showImg(idx) {
+      currentIdx = (idx + images.length) % images.length;
+      mainImg.src = images[currentIdx];
+      imgCounter.textContent = `${currentIdx + 1} / ${images.length}`;
+      Array.from(thumbRow.children).forEach((el, i) => {
+        el.classList.toggle("active", i === currentIdx);
+      });
+    }
+
+    function changeImg(step) {
+      showImg(currentIdx + step);
+    }
+
+    // Razorpay KYC approve hone ke baad apna Payment Link yahan paste kar dena:
     const RAZORPAY_PAYMENT_LINK = ""; // e.g., "https://rzp.io/l/yourlink"
     const FALLBACK_UPI_ID = "zopraa@axl";
     const PRODUCT_PRICE = 549;
@@ -229,17 +289,14 @@
     form.addEventListener("submit", (e) => {
       e.preventDefault();
       const name = document.getElementById("custName").value.trim();
-      const email = document.getElementById("custEmail").value.trim();
       const phone = document.getElementById("custPhone").value.trim();
       const address = document.getElementById("custAddress").value.trim();
 
-      // Agar Razorpay Payment Link add hai, toh seedha wahan redirect karega
       if (RAZORPAY_PAYMENT_LINK) {
         window.location.href = RAZORPAY_PAYMENT_LINK;
         return;
       }
 
-      // Backup: UPI deep link popup
       document.getElementById("orderSummaryText").textContent =
         `Order for ${name} (${phone}) — Dabster 420ml Portable Juicer Blender. Delivery to: ${address}.`;
       const upiUrl = `upi://pay?pa=${encodeURIComponent(FALLBACK_UPI_ID)}&pn=Zopraa&am=${PRODUCT_PRICE}&cu=INR&tn=${encodeURIComponent("Zopraa Order - " + name)}`;

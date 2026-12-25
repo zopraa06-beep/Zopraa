@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zopraa | Dabster 420ml Portable Juicer Blender</title>
+  <style>
+    :root {
+      --bg: #0f1115;
+      --card: #171a21;
+      --border: #262b36;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #10b981;
+      --accent-hover: #059669;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.5; padding-bottom: 40px; }
+    a { color: var(--accent); text-decoration: none; }
+    
+    /* Header */
+    header {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(15, 17, 21, 0.92); backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px; display: flex; justify-content: space-between; align-items: center;
+    }
+    .brand { font-size: 1.35rem; font-weight: 800; letter-spacing: 0.5px; color: #fff; }
+    .brand span { color: var(--accent); }
+    .badge { font-size: 0.72rem; background: rgba(16,185,129,0.15); color: var(--accent); padding: 4px 10px; border-radius: 99px; font-weight: 600; }
+
+    /* Container */
+    .container { max-width: 960px; margin: 0 auto; padding: 20px; }
+    .product-grid { display: grid; grid-template-columns: 1fr; gap: 24px; margin-top: 10px; }
+    @media (min-width: 768px) { .product-grid { grid-template-columns: 1fr 1fr; align-items: start; } }
+
+    /* Product Image Box */
+    .img-box {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      overflow: hidden; aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center;
+      flex-direction: column; padding: 20px; text-align: center;
+    }
+    .img-box img { width: 100%; height: 100%; object-fit: cover; border-radius: 12px; display: none; }
+    .img-placeholder { color: var(--muted); font-size: 0.9rem; }
+    .img-placeholder svg { width: 64px; height: 64px; stroke: var(--accent); margin-bottom: 12px; }
+
+    /* Details Card */
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 22px; }
+    h1 { font-size: 1.5rem; margin-bottom: 8px; }
+    .price-row { display: flex; align-items: baseline; gap: 10px; margin: 12px 0; }
+    .price { font-size: 1.9rem; font-weight: 800; color: var(--accent); }
+    .mrp { font-size: 1rem; color: var(--muted); text-decoration: line-through; }
+    .discount { font-size: 0.8rem; background: #1f2937; color: #34d399; padding: 3px 8px; border-radius: 6px; font-weight: 600; }
+    .desc { color: var(--muted); font-size: 0.92rem; margin-bottom: 16px; }
+
+    .features { list-style: none; margin-bottom: 20px; }
+    .features li { font-size: 0.9rem; margin-bottom: 8px; display: flex; align-items: center; gap: 8px; color: #d1d5db; }
+    .features li::before { content: "✓"; color: var(--accent); font-weight: bold; }
+
+    /* Form */
+    .form-group { margin-bottom: 12px; }
+    label { display: block; font-size: 0.82rem; color: var(--muted); margin-bottom: 4px; }
+    input, textarea, select {
+      width: 100%; background: #0f1115; border: 1px solid var(--border); border-radius: 10px;
+      padding: 11px 12px; color: #fff; font-size: 0.92rem; outline: none;
+    }
+    input:focus, textarea:focus { border-color: var(--accent); }
+
+    .btn {
+      width: 100%; background: var(--accent); color: #052e16; border: none; border-radius: 10px;
+      padding: 14px; font-size: 1rem; font-weight: 700; cursor: pointer; transition: 0.2s;
+      margin-top: 6px;
+    }
+    .btn:hover { background: var(--accent-hover); color: #fff; }
+    .trust-note { text-align: center; font-size: 0.78rem; color: var(--muted); margin-top: 10px; }
+
+    /* Footer */
+    footer {
+      max-width: 960px; margin: 40px auto 0; padding: 20px;
+      border-top: 1px solid var(--border); text-align: center; color: var(--muted); font-size: 0.85rem;
+    }
+    .policy-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-bottom: 12px; }
+    .policy-links button {
+      background: none; border: none; color: #d1d5db; font-size: 0.85rem; cursor: pointer; text-decoration: underline;
+    }
+    .policy-links button:hover { color: var(--accent); }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.75);
+      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 100;
+    }
+    .modal-overlay.active { display: flex; }
+    .modal {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      max-width: 560px; width: 100%; max-height: 85vh; overflow-y: auto; padding: 22px; position: relative;
+    }
+    .modal h2 { font-size: 1.25rem; margin-bottom: 12px; color: #fff; }
+    .modal p, .modal li { font-size: 0.88rem; color: #d1d5db; margin-bottom: 10px; }
+    .modal ul { padding-left: 18px; margin-bottom: 10px; }
+    .close-btn {
+      position: absolute; top: 14px; right: 16px; background: #262b36; color: #fff;
+      border: none; border-radius: 8px; width: 32px; height: 32px; font-size: 1.1rem; cursor: pointer;
+    }
+    .upi-box {
+      background: #0f1115; border: 1px dashed var(--accent); border-radius: 10px;
+      padding: 14px; text-align: center; margin: 14px 0;
+    }
+    .upi-id { font-size: 1.1rem; font-weight: 700; color: var(--accent); margin: 4px 0; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">Zopraa<span>.</span></div>
+    <div class="badge">Free Shipping • Prepaid</div>
+  </header>
+
+  <main class="container">
+    <div class="product-grid">
+      <!-- Product Image -->
+      <div class="img-box">
+        <!-- Apni product photo ka link src="" mein daalo aur style="display:block" kar do -->
+        <img src="" alt="Dabster 420ml Portable Juicer Blender" id="prodImg" />
+        <div class="img-placeholder" id="imgPlaceholder">
+          <svg fill="none" viewBox="0 0 24 24" stroke-width="1.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 3.104v5.714a2.25 2.25 0 0 1-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 0 1 4.5 0m0 0v5.714c0 .597.237 1.17.659 1.591L19.8 15.3M14.25 3.104c.251.023.501.05.75.082M19.8 15.3l-1.57.393A9.065 9.065 0 0 1 12 15a9.065 9.065 0 0 0-6.23-.693L5 14.5m14.8.8 1.402 1.402c1.232 1.232.65 3.318-1.067 3.611A48.309 48.309 0 0 1 12 21c-2.773 0-5.491-.235-8.135-.687-1.718-.293-2.3-2.379-1.067-3.61L5 14.5" />
+          </svg>
+          <div><strong>Dabster 420ml Portable Juicer Blender</strong></div>
+          <div style="font-size:0.78rem; margin-top:4px;">USB Rechargeable • 6 Stainless Steel Blades</div>
+        </div>
+      </div>
+
+      <!-- Product Details & Order Form -->
+      <div class="card">
+        <h1>Dabster 420ml Portable Juicer Blender</h1>
+        <div class="price-row">
+          <span class="price">₹549</span>
+          <span class="mrp">₹1,299</span>
+          <span class="discount">58% OFF</span>
+        </div>
+        <p class="desc">
+          Fresh smoothies, protein shakes, and juices anywhere—at the gym, office, or while travelling. Compact, lightweight, and easy to clean.
+        </p>
+
+        <ul class="features">
+          <li>420ml food-grade BPA-free bottle</li>
+          <li>USB rechargeable battery (10–12 blends/charge)</li>
+          <li>6-blade 304 stainless steel cutter</li>
+          <li>Safety magnetic lock & leak-proof cap</li>
+          <li>All-India delivery in 4–7 working days</li>
+        </ul>
+
+        <form id="orderForm">
+          <div class="form-group">
+            <label for="custName">Full Name</label>
+            <input type="text" id="custName" required placeholder="Enter your full name" />
+          </div>
+          <div class="form-group">
+            <label for="custEmail">Email Address</label>
+            <input type="email" id="custEmail" required placeholder="For order confirmation" />
+          </div>
+          <div class="form-group">
+            <label for="custPhone">Mobile Number</label>
+            <input type="tel" id="custPhone" required pattern="[0-9]{10}" placeholder="10-digit delivery contact" />
+          </div>
+          <div class="form-group">
+            <label for="custAddress">Full Delivery Address & Pincode</label>
+            <textarea id="custAddress" rows="2" required placeholder="House No, Street, Area, City, State, Pincode"></textarea>
+          </div>
+
+          <button type="submit" class="btn">Pay ₹549 Securely</button>
+          <div class="trust-note">100% Prepaid • Instant Order Confirmation • Support: zopraa06@gmail.com</div>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer with Mandatory Razorpay Policy Links -->
+  <footer>
+    <div class="policy-links">
+      <button type="button" onclick="openPolicy('contact')">Contact Us</button>
+      <button type="button" onclick="openPolicy('privacy')">Privacy Policy</button>
+      <button type="button" onclick="openPolicy('terms')">Terms & Conditions</button>
+      <button type="button" onclick="openPolicy('refund')">Refund & Cancellation</button>
+      <button type="button" onclick="openPolicy('shipping')">Shipping Policy</button>
+    </div>
+    <div>© 2026 Zopraa. All rights reserved. | Email: zopraa06@gmail.com</div>
+  </footer>
+
+  <!-- Payment Modal (Razorpay Ready + UPI Fallback) -->
+  <div class="modal-overlay" id="payModal">
+    <div class="modal">
+      <button class="close-btn" onclick="closeModal('payModal')">&times;</button>
+      <h2>Complete Payment — ₹549</h2>
+      <p id="orderSummaryText"></p>
+
+      <!-- Jab Razorpay Payment Link mil jaye, neeche JS mein RAZORPAY_PAYMENT_LINK paste kar dena -->
+      <div class="upi-box">
+        <div style="font-size:0.82rem; color:#9ca3af;">Pay via UPI ID (Zopraa)</div>
+        <div class="upi-id">zopraa@axl</div>
+        <a id="upiDeepLink" href="#" class="btn" style="display:inline-block; margin-top:10px; text-align:center;">
+          Open UPI App & Pay ₹549
+        </a>
+      </div>
+
+      <p style="font-size:0.8rem; color:#9ca3af;">
+        After completing the payment, your order confirmation will be sent to your email. For any help, contact <strong>zopraa06@gmail.com</strong>.
+      </p>
+    </div>
+  </div>
+
+  <!-- Legal Policies Modal -->
+  <div class="modal-overlay" id="policyModal">
+    <div class="modal">
+      <button class="close-btn" onclick="closeModal('policyModal')">&times;</button>
+      <h2 id="policyTitle"></h2>
+      <div id="policyContent"></div>
+    </div>
+  </div>
+
+  <script>
+    // Jab Razorpay KYC approve ho jaye, apna Payment Link yahan paste kar dena:
+    const RAZORPAY_PAYMENT_LINK = ""; // e.g., "https://rzp.io/l/yourlink"
+    const FALLBACK_UPI_ID = "zopraa@axl";
+    const PRODUCT_PRICE = 549;
+
+    const form = document.getElementById("orderForm");
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("custName").value.trim();
+      const email = document.getElementById("custEmail").value.trim();
+      const phone = document.getElementById("custPhone").value.trim();
+      const address = document.getElementById("custAddress").value.trim();
+
+      // Agar Razorpay Payment Link add hai, toh seedha wahan redirect karega
+      if (RAZORPAY_PAYMENT_LINK) {
+        window.location.href = RAZORPAY_PAYMENT_LINK;
+        return;
+      }
+
+      // Backup: UPI deep link popup
+      document.getElementById("orderSummaryText").textContent =
+        `Order for ${name} (${phone}) — Dabster 420ml Portable Juicer Blender. Delivery to: ${address}.`;
+      const upiUrl = `upi://pay?pa=${encodeURIComponent(FALLBACK_UPI_ID)}&pn=Zopraa&am=${PRODUCT_PRICE}&cu=INR&tn=${encodeURIComponent("Zopraa Order - " + name)}`;
+      document.getElementById("upiDeepLink").href = upiUrl;
+      document.getElementById("payModal").classList.add("active");
+    });
+
+    const policies = {
+      contact: {
+        title: "Contact Us",
+        html: `
+          <p>We are here to help with your orders and inquiries.</p>
+          <ul>
+            <li><strong>Business Name:</strong> Zopraa</li>
+            <li><strong>Email:</strong> zopraa06@gmail.com</li>
+            <li><strong>Location:</strong> Karanaipuduchery, Chennai, Tamil Nadu 603210, India</li>
+            <li><strong>Support Hours:</strong> Monday – Saturday, 10:00 AM – 6:00 PM IST</li>
+          </ul>
+          <p>We typically respond to all emails within 24 working hours.</p>
+        `
+      },
+      privacy: {
+        title: "Privacy Policy",
+        html: `
+          <p>At Zopraa, we value your privacy. We collect your name, email address, phone number, and delivery address solely to process and deliver your order.</p>
+          <p>We do not sell, trade, or share your personal information with third parties except trusted logistics partners required to fulfill your shipment and secure payment processors.</p>
+          <p>For data deletion or privacy questions, email us at <strong>zopraa06@gmail.com</strong>.</p>
+        `
+      },
+      terms: {
+        title: "Terms & Conditions",
+        html: `
+          <p>By placing an order on Zopraa, you agree to the following terms:</p>
+          <ul>
+            <li>All prices listed on the website are in Indian Rupees (INR) and include applicable taxes unless stated otherwise.</li>
+            <li>Orders are processed only after successful prepaid payment confirmation.</li>
+            <li>Please ensure your shipping address and contact details are accurate to avoid delivery delays.</li>
+            <li>Zopraa reserves the right to cancel any order in case of stock unavailability, with a full refund issued.</li>
+          </ul>
+        `
+      },
+      refund: {
+        title: "Refund & Cancellation Policy",
+        html: `
+          <ul>
+            <li><strong>Cancellation:</strong> Orders can be cancelled within 12 hours of placement (before dispatch) by emailing <strong>zopraa06@gmail.com</strong>.</li>
+            <li><strong>Returns / Replacements:</strong> We accept replacements for damaged, defective, or wrong items received. Please share an unboxing video within 48 hours of delivery.</li>
+            <li><strong>Refunds:</strong> Approved refunds are processed back to the original payment method within 5–7 working days.</li>
+          </ul>
+        `
+      },
+      shipping: {
+        title: "Shipping & Delivery Policy",
+        html: `
+          <ul>
+            <li><strong>Processing Time:</strong> Orders are dispatched within 1–2 working days after payment confirmation.</li>
+            <li><strong>Delivery Time:</strong> Estimated delivery across India is 4–7 working days depending on your location.</li>
+            <li><strong>Shipping Fee:</strong> Free standard shipping on the Dabster 420ml Portable Juicer Blender.</li>
+            <li><strong>Tracking:</strong> Tracking details will be emailed to you once your order ships.</li>
+          </ul>
+        `
+      }
+    };
+
+    function openPolicy(key) {
+      const p = policies[key];
+      document.getElementById("policyTitle").textContent = p.title;
+      document.getElementById("policyContent").innerHTML = p.html;
+      document.getElementById("policyModal").classList.add("active");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("active");
+    }
+  </script>
+</body>
+</html>
